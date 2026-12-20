@@ -1,7 +1,7 @@
 {
   "name": "intelligent-ui-core",
   "version": "0.1.0",
-  "description": "A validated, replayable JSON-to-React runtime for interactive simulations.",
+  "description": "Validate and replay interactive simulations from JSON, with an optional React 19 interface.",
   "scripts": {
     "dev": "vite",
     "test": "node --test tests/*.test.mjs",
@@ -18,7 +18,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource/ibm-plex-mono": "^5.3.2",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
@@ -48,5 +48,10 @@
   ],
   "peerDependencies": {
     "react": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
   }
 }

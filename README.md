@@ -4,7 +4,7 @@
 
 [![Test and deploy](https://github.com/elreco/intelligent-ui-core/actions/workflows/pages.yml/badge.svg)](https://github.com/elreco/intelligent-ui-core/actions/workflows/pages.yml)
 
-A small TypeScript and React SDK for interactive, replayable simulations from model-generated JSON. This is an independent open-source project, unaffiliated with OpenAI.
+A TypeScript engine with an optional React 19 interface for interactive, replayable simulations from model-generated JSON. This is an independent open-source project, unaffiliated with OpenAI.
 
 Version 0.1.0 focuses on numeric simulations. Each spec defines slider inputs, an arithmetic program, a time axis and one output. The renderer draws an interactive chart and a keyboard-accessible data table. Replaying a recording requires no model or network access.
 
@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-Open the URL Vite prints. Choose compound interest, API costs or solar energy. Move the sliders, open **Inspect**, then press **Replay**. **Export** downloads the spec and up to 100 input changes. **Import** accepts either a recording or a plain spec. The **JSON** editor changes the starting spec and keeps the last working preview if validation fails. A new spec replaces the active recording, so export before switching examples.
+Open the URL Vite prints. Choose compound interest, API costs or solar energy. Move the sliders, open **Inspect**, then press **Replay**. **Export** downloads the spec and up to 100 input changes. **Import** accepts either a recording or a plain spec. The **JSON** editor changes the starting spec and keeps the last working preview if validation fails. Each preset keeps its own history while the page is open. An import or an applied spec replaces the custom session, so export it first.
 
 `npm run build` emits the SDK in `lib/` and a self-contained browser demo at `dist/index.html`. The demo uses presets or your own files. It makes no requests to model providers.
 
@@ -33,9 +33,30 @@ Import the resulting `generated.iui.json`. Move the file before running the comm
 
 The Node CLI uses Chat Completions with JSON object output at `http://127.0.0.1:11434/v1` by default. To use a compatible hosted endpoint set `MODEL_URL` to its HTTPS base URL ending in `/v1`, set `MODEL` and supply `MODEL_API_KEY` through the shell environment. The chosen endpoint receives your prompt and the example schema. Keep credentials outside the web bundle and the repository. Never prefix keys with VITE_.
 
+## Install
+
+Build the archive with `npm ci`, `npm run build` and `npm pack`. Copy the resulting archive into your app directory and run the following command there. This version is not published to the npm registry.
+
+```sh
+npm install ./intelligent-ui-core-0.1.0.tgz
+```
+
+## Use the engine without React
+
+Import the core module in JavaScript or TypeScript. It uses Zod for validation. Your application supplies the controls, chart and any other UI. For example, with the original Solar energy spec exported from the demo as a JSON string named `json`
+
+```js
+import { load, evaluate, change, save } from "intelligent-ui-core/core"
+
+const start = load(json)
+const next = change(start, { id: "capacity", value: 4 })
+const { total, points } = evaluate(next) // 510 kWh after 30 days
+const recording = save(next)
+```
+
 ## Integrate with React
 
-Build the library and run `npm pack`. Install the resulting .tgz in a React 19 application. This project is marked private to avoid accidental registry publication. The local package can be installed from the tarball.
+For the built-in controls, chart and table, use React 19 and import the component and CSS.
 
 ```tsx
 import { useState } from "react"
@@ -104,7 +125,7 @@ npx playwright install chromium
 npm run ci
 ```
 
-The suite runs unit tests, strict TypeScript checks, a production build and Chromium checks at 1366 px and 390 px. Provider tests use a stub. Set BROWSER_PATH to an installed executable if needed.
+The suite runs unit tests, strict TypeScript checks, a production build and Chromium checks at 1366, 768, 390 and 320 px. Provider tests use a stub. Set BROWSER_PATH to an installed executable if needed.
 
 [The Pages workflow](.github/workflows/pages.yml) verifies pull requests and publishes successful main builds. Select **Settings → Pages → GitHub Actions** for an existing repository. The project uses relative asset paths.
 

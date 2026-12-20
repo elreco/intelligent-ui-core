@@ -1,116 +1,253 @@
 .iui {
-  --iui-accent: var(--accent, #6945ed);
-  --iui-track: var(--line, #e6e5ec);
-  --iui-muted: var(--muted, #616477);
+  --iui-accent: var(--accent, #204bfa);
+  --iui-track: var(--line, #e1e5eb);
+  --iui-muted: var(--muted, #596270);
+  --iui-paper: var(--paper, #fff);
+  --iui-panel: var(--panel, #f8f9fc);
   display: grid;
-  grid-template-columns: 37% 1fr;
-  gap: 6%;
-  padding: 32px;
-  align-items: start;
+  grid-template-columns: minmax(0, 1.82fr) minmax(330px, 1fr);
+  text-align: left;
   overflow-wrap: anywhere;
-  container-type: normal;
-  font: inherit;
+  line-height: 1.4;
+  isolation: isolate;
 }
-.iui > * {
+.iui *,
+.iui *::before,
+.iui *::after {
+  box-sizing: border-box;
+}
+.iui > *,
+.iui-head > div {
   min-width: 0;
 }
-.iui-controls {
-  display: grid;
-  gap: 24px;
-  padding-top: 3px;
+.iui-plot {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 38px 26px;
+  gap: 26px;
+  min-height: 402px;
 }
-.iui-controls span {
-  font-size: 14px;
+.iui-side {
+  background: var(--iui-panel);
+  border-left: 1px solid var(--iui-track);
+  padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.iui-controls {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 23px;
+}
+.iui-row,
+.iui-head,
+.iui-limits {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-weight: 510;
-  gap: 10px;
+  gap: 8px;
 }
-.iui-controls b {
+.iui-row {
+  font-size: 0.98rem;
+  font-weight: 550;
+  flex-wrap: wrap;
+}
+.iui-edit {
+  font: 500 0.875rem var(--mono, monospace);
+  text-align: right;
+  background: var(--iui-paper);
+  border: 1px solid var(--iui-track);
+  color: inherit;
+  border-radius: 7px;
+  box-shadow: 0 1px 2px #11192f08;
+  padding: 7px 10px;
+  width: 11ch;
+  box-sizing: content-box !important;
+  max-width: 85%;
+}
+.iui-edit:focus {
+  outline: 2px solid var(--iui-accent);
+  outline-offset: 1px;
+}
+.iui-limits {
+  font-size: 0.8rem;
+  color: var(--iui-muted);
   font-variant-numeric: tabular-nums;
-  color: var(--iui-accent);
-  background: color-mix(in srgb, var(--iui-accent) 8%, transparent);
-  font-size: 13px;
-  border-radius: 6px;
-  padding: 5px 9px;
-  font-weight: 610;
 }
-.iui-controls input {
+.iui-field input[type="range"] {
   display: block;
   width: 100%;
-  height: 5px;
-  margin: 17px 0 7px;
-  border-radius: 8px;
-  appearance: none;
+  margin: 5px 0 1px;
+  height: 26px;
   cursor: pointer;
-}
-.iui-controls input::-webkit-slider-thumb {
   appearance: none;
-  box-shadow: 0 1px 5px #27126c40;
-  background: white;
-  border: 3px solid var(--iui-accent);
-  height: 17px;
-  width: 17px;
+  background: transparent;
+  accent-color: var(--iui-accent);
+  --fill: linear-gradient(
+    to right,
+    var(--iui-accent) var(--progress),
+    var(--iui-track) 0
+  );
+}
+.iui-field input[type="range"]::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 6px;
+  background: var(--fill);
+}
+.iui-field input[type="range"]::-moz-range-track {
+  height: 5px;
+  border-radius: 6px;
+  background: var(--fill);
+}
+.iui-field input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  box-shadow:
+    0 1px 4px #0e164939,
+    0 0 0 1px var(--iui-accent);
+  background: var(--iui-paper);
+  border: 2px solid var(--iui-accent);
+  width: 15px;
+  height: 15px;
+  margin-top: -5px;
+  border-radius: 100%;
+  transition: transform 0.15s;
+}
+.iui-field input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.22);
+}
+.iui-field input[type="range"]::-moz-range-thumb {
+  box-shadow: 0 1px 4px #0e164939;
+  background: var(--iui-paper);
+  border: 2px solid var(--iui-accent);
+  width: 13px;
+  height: 13px;
   border-radius: 100%;
 }
-.iui-controls input::-moz-range-thumb {
-  background: white;
-  border: 3px solid var(--iui-accent);
-  height: 12px;
-  width: 12px;
-  border-radius: 100%;
+.iui-head {
+  align-items: flex-start;
 }
-.iui-caption,
-.iui-ticks,
-.iui summary {
+.iui-caption {
+  font-size: 1rem;
+  font-weight: 500;
   color: var(--iui-muted);
-  font-size: 13px;
-  font-weight: 480;
-}
-.iui-caption span {
-  padding: 0 4px;
 }
 .iui output {
   display: block;
-  margin: 4px 0;
-  font-size: clamp(24px, 3vw, 34px);
-  letter-spacing: -0.05em;
-  line-height: 1.16;
-  font-weight: 640;
+  font-size: clamp(2rem, 3.55vw, 3.3rem);
+  font-weight: 570;
+  letter-spacing: -0.043em;
   font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  margin-top: 5px;
+}
+.iui-modes {
+  display: flex;
+  gap: 2px;
+  background: var(--iui-panel);
+  padding: 3px;
+  border: 1px solid var(--iui-track);
+  border-radius: 9px;
+}
+.iui-modes button {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  width: 34px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  color: var(--iui-muted);
+  background: none;
+}
+.iui-modes button[aria-pressed="true"] {
+  color: inherit;
+  background: var(--iui-paper);
+  box-shadow:
+    0 1px 4px #0b14271c,
+    0 0 0 1px var(--iui-track);
+}
+.iui-chart {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 15px;
+  margin: 6px 9px 28px 0;
+  min-height: 204px;
+}
+.iui-y,
+.iui-ticks {
+  color: var(--iui-muted);
+  font: 400 0.78rem var(--mono, monospace);
+}
+.iui-y {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+}
+.iui-y span {
+  line-height: 0;
 }
 .iui-graph {
   position: relative;
-  color: var(--iui-accent);
   cursor: crosshair;
-  height: 154px;
+  color: var(--iui-accent);
+  touch-action: pan-y;
 }
-.iui-graph svg {
-  display: block;
+.iui-graph > svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
 }
 .iui-graph i {
   position: absolute;
-  background: currentColor;
-  border: 2px solid white;
-  box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 15%, transparent);
-  width: 9px;
-  height: 9px;
-  border-radius: 100%;
+  width: 13px;
+  height: 13px;
   transform: translate(-50%, -50%);
-  box-sizing: content-box;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2px solid var(--iui-paper);
+  box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 14%, transparent);
+  pointer-events: none;
+}
+.iui-tip {
+  position: absolute;
+  z-index: 1;
+  border-radius: 8px;
+  background: var(--iui-paper);
+  box-shadow: 0 4px 18px #131c3818;
+  border: 1px solid var(--iui-track);
+  color: var(--iui-muted);
+  font-size: 0.82rem;
+  padding: 8px 12px;
+  pointer-events: none;
+  width: max-content;
+  max-width: 76%;
+}
+.iui-tip b {
+  display: block;
+  font-size: 1rem;
+  color: var(--iui-accent);
+  font-variant-numeric: tabular-nums;
 }
 .iui-ticks {
-  position: relative;
-  height: 19px;
-  font-size: 12px;
+  position: absolute;
+  inset: calc(100% + 13px) 0 auto;
+  pointer-events: none;
+}
+.iui-ticks b {
+  font-weight: inherit;
 }
 .iui-ticks span {
   position: absolute;
   transform: translateX(-50%);
+  white-space: nowrap;
 }
 .iui-ticks span:first-child {
   transform: none;
@@ -118,40 +255,128 @@
 .iui-ticks span:last-child {
   transform: translateX(-100%);
 }
-.iui details {
-  margin-top: 10px;
-  font-size: 13px;
-  max-height: 200px;
+.iui-table {
   overflow: auto;
+  max-height: 238px;
+  min-height: 210px;
+  flex: 1;
 }
-.iui summary {
-  cursor: pointer;
-  width: fit-content;
-  font-size: 12px;
-  padding: 3px;
-}
-.iui table {
+.iui-table table {
+  border-collapse: collapse;
   width: 100%;
-  text-align: left;
+  font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
-.iui th,
-.iui td {
-  padding: 5px;
+.iui-table th {
+  color: var(--iui-muted);
+  position: sticky;
+  top: 0;
+  background: var(--iui-panel);
 }
-@media (max-width: 700px) {
+.iui-table th,
+.iui-table td {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--iui-track);
+}
+.iui-table :is(td, th):last-child {
+  text-align: right;
+}
+.iui-description {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--iui-muted);
+  margin: 0;
+}
+@media (max-width: 980px) {
+  .iui-plot {
+    padding: 26px;
+    gap: 23px;
+  }
+  .iui-side {
+    padding: 21px;
+  }
+}
+@media (max-width: 800px) {
   .iui {
     grid-template-columns: 1fr;
-    padding: 20px;
-    gap: 30px;
+  }
+  .iui-side {
+    border: 0;
+    border-top: 1px solid var(--iui-track);
+  }
+  .iui-plot {
+    min-height: 0;
+  }
+  .iui-chart {
+    min-height: 175px;
   }
   .iui-controls {
-    gap: 16px;
+    gap: 15px;
   }
 }
-.iui-ticks span {
-  white-space: nowrap;
+@media (max-width: 520px) {
+  .iui-plot {
+    padding: 20px 17px;
+    gap: 18px;
+  }
+  .iui-head {
+    gap: 3px;
+  }
+  .iui-modes button {
+    width: 30px;
+  }
+  .iui output {
+    font-size: clamp(1.5rem, 7.8vw, 2.4rem);
+  }
+  .iui-chart {
+    min-height: 148px;
+    margin-bottom: 26px;
+    gap: 9px;
+  }
+  .iui-y,
+  .iui-ticks {
+    font-size: 0.7rem;
+  }
+  .iui-ticks span:first-child b {
+    position: absolute;
+    right: 100%;
+    padding-right: 7px;
+  }
+  .iui-description,
+  .iui-limits {
+    font-size: 0.8rem;
+  }
+  .iui-side {
+    padding: 16px;
+    gap: 18px;
+  }
+  .iui-edit {
+    padding: 6px 8px;
+    width: 10ch;
+  }
+  .iui-row {
+    font-size: 0.93rem;
+  }
 }
-.iui-controls input:disabled {
-  cursor: default;
+.iui-plot {
+  container-type: inline-size;
+}
+@container (max-width:13rem) {
+  .iui-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .iui-modes {
+    grid-row: 1;
+    justify-self: end;
+  }
+  .iui output {
+    font-size: min(1.5rem, 18cqi);
+  }
+  .iui-ticks span:not(:first-child, :last-child) {
+    display: none;
+  }
+  .iui-chart {
+    margin-bottom: 1.6rem;
+  }
 }

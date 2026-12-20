@@ -7,7 +7,7 @@ const browser = await { chromium, firefox, webkit }[engine].launch({
   executablePath: process.env.BROWSER_PATH || undefined,
 });
 try {
-  for (const width of [1366, 390]) {
+  for (const width of [1366, 768, 390, 320]) {
     const page = await browser.newPage({
       viewport: { width, height: 1024 },
       reducedMotion: "reduce",
@@ -35,6 +35,28 @@ try {
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     );
+    const plot = slider("Projected balance by year");
+    await plot.press("Home");
+    assert.equal(await plot.getAttribute("aria-valuetext"), "Year 0, $10,000");
+    await plot.press("ArrowRight");
+    assert.equal(await page.locator(".iui-tip b").innerText(), "$10,800");
+    await button("Table").click();
+    assert.equal(await page.locator("tbody tr").count(), 21);
+    await button("Chart").click();
+    const input = page.getByRole("textbox", { name: "Annual return value" });
+    await input.focus();
+    await input.fill("25");
+    await input.press("Enter");
+    await page.getByRole("alert").waitFor();
+    assert.equal(await total(), "$46,609.57");
+    await input.focus();
+    await input.fill("0");
+    await input.press("Enter");
+    assert.equal(await total(), "$10,000");
+    await button("API costs").click();
+    await button("Compound interest").click();
+    assert.equal(await total(), "$10,000");
+    await button("Reset").click();
     const box = await slider("Annual return").boundingBox();
     const mid = box.y + box.height / 2;
     await page.mouse.move(box.x + box.width * 0.53, mid);
@@ -45,7 +67,7 @@ try {
     await button("Inspect").click();
     assert.equal(await page.locator(".inspect li").count(), 1);
     await button("Reset").click();
-    await button("Preview").click();
+    await button("Controls").click();
     await slider("Annual return").press("Home");
     assert.equal(await total(), "$10,000");
     await slider("Initial investment").press("End");
@@ -62,9 +84,9 @@ try {
     assert.equal(evaluate(load(await readFile(file, "utf8"))).total, 50000);
     await button("Reset").click();
     assert.equal(await total(), "$46,609.57");
-    await page.getByLabel("Example").selectOption("1");
+    await button("API costs").click();
     assert.equal(await total(), "$540");
-    await page.getByLabel("Example").selectOption("2");
+    await button("Solar energy").click();
     assert.equal(await total(), "1,020 kWh");
     await button("JSON").click();
     const editor = page.getByLabel("Interface JSON");
@@ -72,19 +94,29 @@ try {
     await editor.fill("{");
     await button("Apply JSON").click();
     await page.getByRole("alert").waitFor();
-    await button("Preview").click();
+    await button("Controls").click();
     assert.equal(await total(), "1,020 kWh");
     await button("JSON").click();
+    assert.equal(await editor.inputValue(), "{");
     raw.inputs[0].value = 4;
     await editor.fill(JSON.stringify(raw));
     await button("Apply JSON").click();
     assert.equal(await total(), "510 kWh");
     await page.locator("input[type=file]").setInputFiles(file);
-    await page.getByText("$50,000", { exact: true }).first().waitFor();
+    await page.waitForFunction(
+      () => document.querySelector("output")?.textContent === "$50,000",
+    );
     assert.equal(await total(), "$50,000");
     await button("Dark mode").click();
     await button("Light mode").waitFor();
-    await page.locator(".guide summary").last().click();
+    if (process.env.SHOTS)
+      await page.screenshot({
+        path: "../night" + width + ".png",
+        fullPage: true,
+      });
+    for (const entry of await page.locator(".guide summary").all())
+      await entry.click();
+    await page.getByText("Use the engine without React").waitFor();
     assert(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
