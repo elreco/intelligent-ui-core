@@ -1,0 +1,157 @@
+.iui {
+  --iui-accent: var(--accent, #6945ed);
+  --iui-track: var(--line, #e6e5ec);
+  --iui-muted: var(--muted, #616477);
+  display: grid;
+  grid-template-columns: 37% 1fr;
+  gap: 6%;
+  padding: 32px;
+  align-items: start;
+  overflow-wrap: anywhere;
+  container-type: normal;
+  font: inherit;
+}
+.iui > * {
+  min-width: 0;
+}
+.iui-controls {
+  display: grid;
+  gap: 24px;
+  padding-top: 3px;
+}
+.iui-controls span {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 510;
+  gap: 10px;
+}
+.iui-controls b {
+  font-variant-numeric: tabular-nums;
+  color: var(--iui-accent);
+  background: color-mix(in srgb, var(--iui-accent) 8%, transparent);
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 5px 9px;
+  font-weight: 610;
+}
+.iui-controls input {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 17px 0 7px;
+  border-radius: 8px;
+  appearance: none;
+  cursor: pointer;
+}
+.iui-controls input::-webkit-slider-thumb {
+  appearance: none;
+  box-shadow: 0 1px 5px #27126c40;
+  background: white;
+  border: 3px solid var(--iui-accent);
+  height: 17px;
+  width: 17px;
+  border-radius: 100%;
+}
+.iui-controls input::-moz-range-thumb {
+  background: white;
+  border: 3px solid var(--iui-accent);
+  height: 12px;
+  width: 12px;
+  border-radius: 100%;
+}
+.iui-caption,
+.iui-ticks,
+.iui summary {
+  color: var(--iui-muted);
+  font-size: 13px;
+  font-weight: 480;
+}
+.iui-caption span {
+  padding: 0 4px;
+}
+.iui output {
+  display: block;
+  margin: 4px 0;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: -0.05em;
+  line-height: 1.16;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+}
+.iui-graph {
+  position: relative;
+  color: var(--iui-accent);
+  cursor: crosshair;
+  height: 154px;
+}
+.iui-graph svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.iui-graph i {
+  position: absolute;
+  background: currentColor;
+  border: 2px solid white;
+  box-shadow: 0 0 0 5px color-mix(in srgb, currentColor 15%, transparent);
+  width: 9px;
+  height: 9px;
+  border-radius: 100%;
+  transform: translate(-50%, -50%);
+  box-sizing: content-box;
+}
+.iui-ticks {
+  position: relative;
+  height: 19px;
+  font-size: 12px;
+}
+.iui-ticks span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+.iui-ticks span:first-child {
+  transform: none;
+}
+.iui-ticks span:last-child {
+  transform: translateX(-100%);
+}
+.iui details {
+  margin-top: 10px;
+  font-size: 13px;
+  max-height: 200px;
+  overflow: auto;
+}
+.iui summary {
+  cursor: pointer;
+  width: fit-content;
+  font-size: 12px;
+  padding: 3px;
+}
+.iui table {
+  width: 100%;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.iui th,
+.iui td {
+  padding: 5px;
+}
+@media (max-width: 700px) {
+  .iui {
+    grid-template-columns: 1fr;
+    padding: 20px;
+    gap: 30px;
+  }
+  .iui-controls {
+    gap: 16px;
+  }
+}
+.iui-ticks span {
+  white-space: nowrap;
+}
+.iui-controls input:disabled {
+  cursor: default;
+}

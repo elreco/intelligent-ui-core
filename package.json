@@ -1,0 +1,52 @@
+{
+  "name": "intelligent-ui-core",
+  "version": "0.1.0",
+  "description": "A validated, replayable JSON-to-React runtime for interactive simulations.",
+  "scripts": {
+    "dev": "vite",
+    "test": "node --test tests/*.test.mjs",
+    "check": "tsc --noEmit",
+    "build": "npm run check && tsc -p tsconfig.lib.json && vite build && node scripts/notices.mjs",
+    "preview": "vite preview",
+    "e2e": "node tests/browser.mjs",
+    "generate": "node scripts/generate.mjs",
+    "ci": "npm test && npm run build && npm run e2e"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "lucide-react": "^1.94.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "5.9",
+    "vite": "^7.3.8",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": "./lib/index.js",
+    "./core": "./lib/core.js",
+    "./style.css": "./src/style.css"
+  },
+  "files": [
+    "lib",
+    "src/style.css",
+    "NOTICE"
+  ],
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}
